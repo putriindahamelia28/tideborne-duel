@@ -81,7 +81,8 @@ export function renderHud(state, ui) {
   $('player-hp-fill').style.width = `${Math.max(0, state.player.hp / state.player.maxHp * 100)}%`;
   $('queen-deck').textContent = `🂠 ${state.queen.deck.length} in deck`;
   $('player-deck').textContent = `🂠 ${state.player.deck.length} in your deck`;
-  $('intent-banner').textContent = state.intent ? state.intent.text : 'THE QUEEN WAITS…';
+  $('intent-banner').textContent = state.winner ? 'THE DUEL IS DECIDED'
+    : state.intent ? state.intent.text : 'THE QUEEN WAITS…';
   $('round-label').textContent = `ROUND ${state.round}`;
   const maxPips = Math.max(state.player.energy, 3);
   $('energy-pips').innerHTML =

@@ -10,17 +10,17 @@
   transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
 }
 .card .cost-orb {
-  position: absolute; top: -9px; left: -9px; width: 38px; height: 38px; border-radius: 50%;
+  position: absolute; top: -9px; left: -9px; width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center; font-size: 23px; font-weight: bold; color: #2c1e04;
   background: radial-gradient(circle at 34% 30%, #ffeeb0, #c9a227 68%, #8a6d1f);
   border: 2.5px solid #5e4a10; box-shadow: 0 3px 8px rgba(0,0,0,.5); z-index: 2;
 }
 .card .suit-badge {
-  position: absolute; top: -8px; right: -8px; width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 20px; color: #fff; z-index: 2;
+  position: absolute; top: -8px; right: -8px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 19px; color: #fff; z-index: 2;
   border: 2.5px solid rgba(0,0,0,.35); box-shadow: 0 3px 8px rgba(0,0,0,.5);
 }
-.card .card-name { font-size: 16px; font-weight: bold; line-height: 1.1; min-height: 35px; padding: 0 16px; }
+.card .card-name { font-size: 15px; font-weight: bold; line-height: 1.1; min-height: 34px; padding: 0 19px; }
 .card .card-art {
   height: 46px; border-radius: 9px; margin: 3px 0 4px; overflow: hidden;
   border: 2px solid rgba(90, 70, 20, .55); display: grid; place-items: center;
@@ -46,21 +46,21 @@
 }
 #player-hand .card.unaffordable { filter: saturate(.45) brightness(.72); }
 #player-hand .card .key-hint {
-  position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: -7px; left: 6px;
   background: #0d3d4d; color: #f7ecd2; border: 1.5px solid #c9a227; border-radius: 5px;
   font-size: 13px; font-weight: bold; padding: 0 7px; z-index: 3;
 }
 
 /* Queen hand: smaller, still legible — her values are the counterplay. */
-#queen-hand .card { width: 106px; height: 142px; margin: 0 4px; }
-#queen-hand .card .card-name { font-size: 12px; min-height: 27px; padding: 0 15px; letter-spacing: -.2px; }
+#queen-hand .card { width: 122px; height: 142px; margin: 0 4px; }
+#queen-hand .card .card-name { font-size: 11.5px; min-height: 26px; padding: 0 19px; letter-spacing: -.2px; }
 #queen-hand .card .card-art { height: 34px; }
 #queen-hand .card .power-number, #queen-hand .card .spell-amount { font-size: 32px; }
 #queen-hand .card .hp-shield { font-size: 19px; }
 #queen-hand .card .card-text { display: none; }
 #queen-hand .card .card-suit-line { font-size: 11.5px; }
-#queen-hand .card .cost-orb { width: 32px; height: 32px; font-size: 19px; top: -7px; left: -7px; }
-#queen-hand .card .suit-badge { width: 30px; height: 30px; font-size: 16px; top: -6px; right: -6px; }
+#queen-hand .card .cost-orb { width: 30px; height: 30px; font-size: 18px; top: -7px; left: -7px; }
+#queen-hand .card .suit-badge { width: 28px; height: 28px; font-size: 15px; top: -6px; right: -6px; }
 #queen-hand .card.threat { box-shadow: 0 8px 20px rgba(0,0,0,.55), 0 0 0 3px rgba(255,138,107,.85); }
 
 /* Creatures on the board: wide tiles, power huge, hp as a shield chip. */

@@ -23,9 +23,9 @@ export function clearPopups() {
 export function animateEvents(events, stickyCombo = false) {
   for (const event of events) {
     if (event.type === 'resonance') {
-      showPopup('+2 RESONANCE!', 'resonance', 640, 330, stickyCombo);
+      showPopup('+2 RESONANCE!', 'resonance', 640, 390, stickyCombo); // VS row: clear of tile power
     } else if (event.type === 'crosscurrent') {
-      showPopup('CROSSCURRENT +1 ENERGY', 'crosscurrent', 640, 330, stickyCombo);
+      showPopup('CROSSCURRENT +1 ENERGY', 'crosscurrent', 640, 390, stickyCombo);
     } else if (event.type === 'strike' || event.type === 'damage') {
       const lane = event.targetLane !== undefined ? event.targetLane : event.lane;
       const x = lane >= 0 ? LANE_X[lane] : 640;

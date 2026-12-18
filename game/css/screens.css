@@ -6,12 +6,10 @@
 /* Title sits over the lanes only: both dealt hands stay fully visible. */
 #title-screen {
   background: radial-gradient(760px 430px at 50% 46%, rgba(3, 22, 29, .18), rgba(3, 22, 29, .5) 82%);
-  place-items: start center; padding-top: 206px;
+  /* Panel top below the lane headers, bottom above the player hand's cost
+     orbs, width inside the side panels: nothing on the table is clipped. */
+  place-items: start center; padding-top: 264px;
 }
-.title-panel { padding: 13px 40px 12px; }
-.title-panel h1 { font-size: 44px; letter-spacing: 2px; white-space: nowrap; margin: 4px 0 2px; }
-.title-panel .title-sub { font-size: 16.5px; line-height: 1.42; }
-.title-panel .difficulty-row { margin: 9px 0 8px; }
 .title-panel, .end-panel, .how-panel {
   text-align: center; border: 3px solid #c9a227; border-radius: 22px;
   background: linear-gradient(175deg, rgba(10, 53, 66, .94), rgba(5, 32, 42, .96));
@@ -53,15 +51,17 @@
 #end-subtitle { font-size: 27px; letter-spacing: 5px; font-weight: bold; color: #ffd75e; }
 #end-screen.defeat #end-subtitle { color: #cdb2ea; }
 #end-fan { display: flex; justify-content: center; margin: 16px 0 4px; min-height: 118px; }
-#end-fan .card { width: 92px; height: 126px; margin: 0 -7px; }
-#end-fan .card .card-name { font-size: 12px; min-height: 27px; padding: 0 8px; }
-#end-fan .card .card-art { height: 32px; }
+#end-fan .card { width: 104px; height: 134px; margin: 0 5px; }
+#end-fan .card .card-name { font-size: 11.5px; min-height: 26px; padding: 0 15px; }
+#end-fan .card .cost-orb { width: 28px; height: 28px; font-size: 16px; top: -7px; left: -7px; }
+#end-fan .card .suit-badge { width: 26px; height: 26px; font-size: 14px; top: -6px; right: -6px; }
+#end-fan .card .card-art { height: 34px; }
 #end-fan .card .power-number, #end-fan .card .spell-amount { font-size: 27px; }
 #end-fan .card .card-text, #end-fan .card .card-suit-line { display: none; }
-#end-fan .card:nth-child(1) { transform: rotate(-13deg) translateY(10px); }
-#end-fan .card:nth-child(2) { transform: rotate(-6deg) translateY(2px); }
-#end-fan .card:nth-child(4) { transform: rotate(6deg) translateY(2px); }
-#end-fan .card:nth-child(5) { transform: rotate(13deg) translateY(10px); }
+#end-fan .card:nth-child(1) { transform: rotate(-8deg) translateY(8px); }
+#end-fan .card:nth-child(2) { transform: rotate(-4deg) translateY(2px); }
+#end-fan .card:nth-child(4) { transform: rotate(4deg) translateY(2px); }
+#end-fan .card:nth-child(5) { transform: rotate(8deg) translateY(8px); }
 #end-stats { font-size: 19px; line-height: 1.65; color: #d9edf2; margin: 10px 0 14px; }
 #end-stats b { color: #fff; font-size: 23px; }
 
@@ -72,6 +72,11 @@
 .how-panel b { color: #ffd75e; }
 #how-close-button { display: block; margin: 16px auto 0; }
 
-.title-panel .difficulty { font-size: 14px; padding: 6px 20px; }
-.title-panel #play-button, .title-panel #how-button { font-size: 20px; padding: 11px 30px; }
-.title-panel .title-foot { margin-top: 9px; font-size: 13.5px; }
+.title-panel { max-width: 780px; padding: 9px 34px 8px; }
+.title-panel .title-kicker { font-size: 14px; letter-spacing: 5px; }
+.title-panel h1 { font-size: 57px; letter-spacing: 3px; white-space: nowrap; margin: 2px 0 3px; }
+.title-panel .title-sub { font-size: 15px; line-height: 1.35; white-space: nowrap; }
+.title-panel .difficulty-row { margin: 7px 0 6px; }
+.title-panel .difficulty { font-size: 13.5px; padding: 5px 18px; }
+.title-panel #play-button, .title-panel #how-button { font-size: 19px; padding: 9px 28px; }
+.title-panel .title-foot { margin-top: 6px; font-size: 13px; }

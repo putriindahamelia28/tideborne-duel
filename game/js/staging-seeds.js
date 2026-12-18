@@ -7,7 +7,10 @@ import { CARD_BY_ID } from './cards-data.js';
 import { beginTurn, endTurn, isPlayable, playCardWithResonance } from './duel-rules.js';
 import { DIFFICULTY_NOISE, takeGreedyTurn, telegraphQueenIntent } from './queen-ai.js';
 
-export const STAGE_SEEDS = { cover: 7, mid: 56, victory: 7, defeat: 7 };
+// Cover seed 59: both dealt hands are five distinct creatures across both
+// suits. Mid seed 1199: round 4, HP 17-14, six creatures on the lanes,
+// Queen holding three distinct creatures plus a spell.
+export const STAGE_SEEDS = { cover: 59, mid: 1199, victory: 7, defeat: 7 };
 
 function botRound(state, playerNoise, queenNoise) {
   takeGreedyTurn(state, 'player', playerNoise);
