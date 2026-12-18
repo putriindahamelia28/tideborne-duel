@@ -26,6 +26,7 @@ const ui = {
   difficulty: 'calm', concedeArmed: false,
   onCardClick, onLaneClick, deselect, startDuel, endPlayerTurn, undoPlay,
   concede, rematch, backToTitle, setDifficulty, showHow, toggleSound,
+  chooseLadderNode: (index) => chooseLadderNode(index),
 };
 
 function render() { renderTable(state, ui); }
@@ -132,6 +133,7 @@ async function queenTurn() {
 
 function finishDuel() {
   ui.phase = 'over';
+  if (state.winner === 'player') advanceCourtLadder();
   render();
   renderEndScreen(state);
   if (state.winner === 'player') soundVictory(); else soundDefeat();
@@ -194,6 +196,38 @@ function setDifficulty(difficulty) {
   });
 }
 
+// Court ladder: four campaign steps (Shallows → Channel → Deep → Throne).
+// Each node duels at its own difficulty; winning lights the next node.
+// Progress persists locally; the duel rules themselves never change.
+const LADDER_DIFFICULTY = ['calm', 'storm', 'tempest', 'tempest'];
+let ladderProgress = 0;
+try { ladderProgress = Math.min(3, Math.max(0, Number(localStorage.getItem('tideborne-ladder')) || 0)); } catch { /* private mode */ }
+ui.ladderNode = ladderProgress;
+
+function renderCourtLadder() {
+  document.querySelectorAll('.ladder-node').forEach((node) => {
+    const index = Number(node.dataset.node);
+    node.classList.toggle('done', index < ladderProgress);
+    node.classList.toggle('current', index === ui.ladderNode);
+  });
+}
+
+function chooseLadderNode(index) {
+  if (index > ladderProgress) return; // locked until the previous step falls
+  ui.ladderNode = index;
+  setDifficulty(LADDER_DIFFICULTY[index]);
+  renderCourtLadder();
+}
+
+function advanceCourtLadder() {
+  if (ui.ladderNode >= ladderProgress && ladderProgress < 3) {
+    ladderProgress += 1;
+    try { localStorage.setItem('tideborne-ladder', String(ladderProgress)); } catch { /* private mode */ }
+  }
+  ui.ladderNode = ladderProgress;
+  renderCourtLadder();
+}
+
 function showHow(show) {
   document.getElementById('how-screen').classList.toggle('hidden', !show);
 }
@@ -234,6 +268,7 @@ function applyStaging() {
 fitStageToWindow();
 window.addEventListener('resize', fitStageToWindow);
 bindControls(ui);
+renderCourtLadder();
 startBubbles(() => rngFx(state));
 render();
 applyStaging();

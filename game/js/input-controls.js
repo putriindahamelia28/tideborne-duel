@@ -16,6 +16,9 @@ export function bindControls(ui) {
   document.querySelectorAll('.difficulty').forEach((button) => {
     button.addEventListener('click', () => ui.setDifficulty(button.dataset.difficulty));
   });
+  document.querySelectorAll('.ladder-node').forEach((node) => {
+    node.addEventListener('click', () => ui.chooseLadderNode(Number(node.dataset.node)));
+  });
 
   document.addEventListener('keydown', (event) => {
     const key = event.key.toLowerCase();

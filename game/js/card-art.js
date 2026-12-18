@@ -148,8 +148,8 @@ export function cardArtSvg(card) {
   const suit = SUITS[card.suit];
   const gid = `art-${card.id}`;
   const sky = {
-    ember: ['#7a2410', '#f0904a'], tide: ['#075a70', '#45c8e4'],
-    gale: ['#4a2a7a', '#b18fe0'], stone: ['#7a5510', '#eec95e'],
+    ember: ['#8a2c12', '#ffb37a'], tide: ['#086a84', '#7fe0f4'],
+    gale: ['#56348c', '#cdb2ea'], stone: ['#8a6414', '#ffe9a8'],
   }[card.suit];
   const pale = { ember: '#ffd75e', tide: '#d8f6ff', gale: '#efe4fb', stone: '#fff3d6' }[card.suit];
   const silhouette = '#16262f';
@@ -160,8 +160,13 @@ export function cardArtSvg(card) {
     `<circle cx="96" cy="16" r="17" fill="${suit.color}" opacity=".28"/>` +
     `<circle cx="96" cy="16" r="8" fill="#fffdf2" opacity=".9"/>` +
     `<path d="M6 80 L6 34 Q14 24 22 34 L22 80 M98 80 L98 34 Q106 24 114 34 L114 80" fill="#000" opacity=".28"/>` +
-    seededParticles(card.id, 16, card.suit === 'ember' ? '#ffb37a' : '#cfeef7');
-  const scene = (SCENES[card.id] || SCENES.flood)(silhouette, pale, suit.color);
-  const foreground = `<path d="M0 80 L0 74 Q30 66 60 74 T120 74 L120 80Z" fill="#000" opacity=".3"/>`;
+    `<circle cx="60" cy="44" r="34" fill="#fffdf2" opacity=".30"/>` +
+    `<circle cx="60" cy="44" r="34" fill="none" stroke="#fffdf2" stroke-width="1.6" opacity=".4"/>` +
+    seededParticles(card.id, 22, card.suit === 'ember' ? '#ffb37a' : '#cfeef7');
+  // Scene scaled up so the creature fills its window at thumbnail size.
+  const scene = `<g transform="translate(60 80) scale(1.14) translate(-60 -80)">` +
+    `${(SCENES[card.id] || SCENES.flood)(silhouette, pale, suit.color)}</g>`;
+  const foreground = `<path d="M0 80 L0 74 Q30 66 60 74 T120 74 L120 80Z" fill="#000" opacity=".3"/>` +
+    `<path d="M0 76 Q30 68 60 76 T120 76" stroke="#fffdf2" stroke-width="1.6" fill="none" opacity=".45"/>`;
   return `<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${backdrop}${scene}${foreground}</svg>`;
 }

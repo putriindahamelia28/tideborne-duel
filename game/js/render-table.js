@@ -86,15 +86,15 @@ export function renderComboTracker(state, ui) {
   const icons = played.map((c) => `<span style="color:${SUITS[c.suit].color}">${SUITS[c.suit].shape}</span>`).join(' ');
   if (state.winner) { el.innerHTML = '♛ The duel is decided.'; return; }
   if (ui.phase === 'title') {
-    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span>, new = CROSSCURRENT';
+    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span><br>new suit = CROSSCURRENT';
   } else if (state.comboUsed && played.length >= 2) {
     const kind = played[0].suit === played[1].suit ? 'RESONANCE ✓ +2 & draw' : 'CROSSCURRENT ✓ +1 banked';
     el.innerHTML = `${icons} <span class="struck">${kind}</span>`;
   } else if (played.length === 1) {
     const suit = SUITS[played[0].suit];
-    el.innerHTML = `${icons} <span class="armed">RESONANCE armed:</span> another ${suit.shape} ${suit.name} = +2 &amp; draw; new suit banks +1.`;
+    el.innerHTML = `${icons} <span class="armed">RESONANCE armed:</span><br>another ${suit.shape} ${suit.name} = +2 &amp; draw`;
   } else {
-    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span>, new = CROSSCURRENT';
+    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span><br>new suit = CROSSCURRENT';
   }
 }
 
@@ -116,7 +116,7 @@ export function renderHud(state, ui) {
   $('turn-label').textContent = state.winner
     ? (state.winner === 'player' ? 'Victory!' : 'Defeat')
     : ui.phase === 'title' ? 'The court awaits'
-    : state.turn === 'player' ? 'Your turn — play, then END TURN' : 'The Queen is playing…';
+    : state.turn === 'player' ? 'Your turn — counter her intent' : 'The Queen is playing…';
   $('end-turn-button').disabled = !(ui.phase === 'duel' && state.turn === 'player' && !state.winner && !ui.busy);
   $('undo-button').disabled = !(ui.phase === 'duel' && state.turn === 'player' && ui.undoStack.length > 0 && !ui.busy);
   renderComboTracker(state, ui);
@@ -147,7 +147,9 @@ export function renderEndScreen(state) {
   (fanCards.length >= 3 ? fanCards : fallback).forEach((id) => fan.appendChild(renderHandCard(id)));
   $('end-stats').innerHTML =
     `Final score — <b>YOU ${Math.max(0, state.player.hp)} HP</b> vs <b>QUEEN ${Math.max(0, state.queen.hp)} HP</b><br>` +
-    `Rounds ${state.round} · Damage dealt ${state.player.damageDealt} · Resonances ${state.player.resonances}` +
+    `<span class="stat-chip">Rounds <b>${state.round}</b></span>` +
+    `<span class="stat-chip">Damage dealt <b>${state.player.damageDealt}</b></span>` +
+    `<span class="stat-chip">Resonances <b>${state.player.resonances}</b></span>` +
     (won ? '' : `<br>${state.loseReason}`);
   screen.classList.remove('hidden');
 }

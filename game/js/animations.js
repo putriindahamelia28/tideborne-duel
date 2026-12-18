@@ -19,12 +19,33 @@ export function clearPopups() {
   document.getElementById('popup-layer').innerHTML = '';
 }
 
+/** Spark burst + shockwave ring at a combo's peak moment. */
+export function showBurst(x, y, kind, sticky = false) {
+  const layer = document.getElementById('popup-layer');
+  const el = document.createElement('div');
+  el.className = 'burst' + (kind === 'crosscurrent' ? ' cross' : '');
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  let sparks = '<span class="burst-ring"></span>';
+  for (let i = 0; i < 18; i++) {
+    const angle = (i / 18) * 360 + (i % 3) * 7;
+    const dist = 110 + (i % 4) * 34;
+    sparks += `<i style="--a:${angle}deg;--d:${dist}px;--s:${i % 3 === 0 ? 1.5 : 1}"></i>`;
+  }
+  el.innerHTML = sparks;
+  layer.appendChild(el);
+  if (!sticky) setTimeout(() => el.remove(), 900);
+  return el;
+}
+
 /** Turn rule events into visible moments: resonance, damage, healing. */
 export function animateEvents(events, stickyCombo = false) {
   for (const event of events) {
     if (event.type === 'resonance') {
+      showBurst(640, 390, 'resonance', stickyCombo);
       showPopup('+2 RESONANCE!', 'resonance', 640, 390, stickyCombo); // VS row: clear of tile power
     } else if (event.type === 'crosscurrent') {
+      showBurst(640, 390, 'crosscurrent', stickyCombo);
       showPopup('CROSSCURRENT +1 ENERGY', 'crosscurrent', 640, 390, stickyCombo);
     } else if (event.type === 'strike' || event.type === 'damage') {
       const lane = event.targetLane !== undefined ? event.targetLane : event.lane;

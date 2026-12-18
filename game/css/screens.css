@@ -64,7 +64,7 @@
 #end-fan .card .card-name { font-size: 11.5px; min-height: 26px; padding: 0 15px; }
 #end-fan .card .cost-orb { width: 28px; height: 28px; font-size: 16px; top: -7px; left: -7px; }
 #end-fan .card .suit-badge { width: 26px; height: 26px; font-size: 14px; top: -6px; right: -6px; }
-#end-fan .card .card-art { height: 40px; }
+#end-fan .card .card-art { height: 50px; }
 #end-fan .card .power-number, #end-fan .card .spell-amount { font-size: 27px; }
 #end-fan .card .card-text, #end-fan .card .card-suit-line, #end-fan .card .power-word { display: none; }
 #end-fan .card .card-stats { gap: 8px; }
@@ -83,11 +83,44 @@
 .how-panel b { color: #ffd75e; }
 #how-close-button { display: block; margin: 16px auto 0; }
 
-.title-panel { max-width: 780px; padding: 9px 34px 8px; }
-.title-panel .title-kicker { font-size: 14px; letter-spacing: 5px; }
-.title-panel h1 { font-size: 54px; letter-spacing: 3px; white-space: nowrap; margin: 2px 0 3px; }
-.title-panel .title-sub { font-size: 15px; line-height: 1.35; white-space: nowrap; }
-.title-panel .difficulty-row { margin: 7px 0 6px; }
-.title-panel .difficulty { font-size: 13.5px; padding: 5px 18px; }
-.title-panel #play-button, .title-panel #how-button { font-size: 19px; padding: 9px 28px; }
-.title-panel .title-foot { margin-top: 6px; font-size: 13px; }
+.title-panel { max-width: 800px; padding: 6px 34px 5px; }
+.title-panel .title-kicker { font-size: 13px; letter-spacing: 5px; }
+.title-panel h1 { font-size: 43px; letter-spacing: 3px; white-space: nowrap; margin: 0 0 1px; }
+.title-panel .title-foot { margin-top: 3px; font-size: 12px; }
+.title-panel .title-sub { font-size: 14.5px; line-height: 1.25; white-space: nowrap; }
+.title-panel .difficulty-row { margin: 5px 0 4px; }
+.title-panel .difficulty { font-size: 13.5px; padding: 3px 20px 2px; line-height: 1.12; }
+.title-panel .difficulty small { display: block; font-size: 10px; letter-spacing: 1px; font-weight: normal; opacity: .85; }
+.title-panel #play-button, .title-panel #how-button { font-size: 18px; padding: 7px 28px; }
+
+
+/* Court ladder: a four-step campaign map across the drowned court.
+   Winning a duel lights the next node; nodes pick their difficulty. */
+#court-ladder {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 6px; padding: 4px 14px 3px; border-radius: 999px;
+  border: 1.5px solid rgba(201,162,39,.55); background: rgba(3,22,29,.55);
+}
+.ladder-label { font-size: 11.5px; letter-spacing: 2.5px; font-weight: bold; color: #ffd75e; margin-right: 4px; }
+.ladder-node {
+  background: none; border: none; color: #7fa8b5; font-size: 17px; line-height: 1;
+  display: flex; flex-direction: column; align-items: center; padding: 0 2px;
+}
+.ladder-node small { font-size: 10.5px; letter-spacing: 1px; margin-top: 1px; }
+.ladder-node.done { color: #7ee0c3; }
+.ladder-node.current { color: #ffd75e; text-shadow: 0 0 12px rgba(255,215,94,.9); }
+.ladder-node.throne { font-size: 19px; }
+.ladder-path { width: 44px; border-top: 2.5px dotted rgba(201,162,39,.75); margin-bottom: 13px; }
+
+/* End-screen stat chips + confetti sparkle field. */
+#end-stats .stat-chip {
+  display: inline-block; margin: 2px 4px; padding: 3px 14px; border-radius: 999px;
+  border: 1.5px solid rgba(201,162,39,.7); background: rgba(3,22,29,.55); font-size: 16.5px;
+}
+.end-panel { position: relative; }
+.end-panel::before, .end-panel::after {
+  content: '✦ ✧ ✦'; position: absolute; top: 14px; font-size: 19px; color: #ffd75e;
+  text-shadow: 0 0 14px rgba(255,215,94,.85); letter-spacing: 8px;
+}
+.end-panel::before { left: 22px; } .end-panel::after { right: 22px; }
+#end-screen.defeat .end-panel::before, #end-screen.defeat .end-panel::after { color: #9b6dd6; }
