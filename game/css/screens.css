@@ -1,0 +1,77 @@
+/* screens.css — title over the dealt table, victory / defeat, how-to-play. */
+.overlay {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: radial-gradient(760px 430px at 50% 46%, rgba(3, 22, 29, .42), rgba(3, 22, 29, .78) 78%);
+}
+/* Title sits over the lanes only: both dealt hands stay fully visible. */
+#title-screen {
+  background: radial-gradient(760px 430px at 50% 46%, rgba(3, 22, 29, .18), rgba(3, 22, 29, .5) 82%);
+  place-items: start center; padding-top: 206px;
+}
+.title-panel { padding: 13px 40px 12px; }
+.title-panel h1 { font-size: 44px; letter-spacing: 2px; white-space: nowrap; margin: 4px 0 2px; }
+.title-panel .title-sub { font-size: 16.5px; line-height: 1.42; }
+.title-panel .difficulty-row { margin: 9px 0 8px; }
+.title-panel, .end-panel, .how-panel {
+  text-align: center; border: 3px solid #c9a227; border-radius: 22px;
+  background: linear-gradient(175deg, rgba(10, 53, 66, .94), rgba(5, 32, 42, .96));
+  box-shadow: 0 26px 60px rgba(0,0,0,.7), inset 0 0 60px rgba(23,120,140,.35);
+  padding: 26px 46px 24px; max-width: 860px;
+}
+.title-kicker, #end-kicker { font-size: 16px; letter-spacing: 6px; color: #ffd75e; font-weight: bold; }
+.title-panel h1, .end-panel h1 {
+  font-size: 84px; line-height: .98; letter-spacing: 4px; margin: 8px 0 6px;
+  color: #fdf6df; text-shadow: 0 4px 0 #8a6d1f, 0 10px 30px rgba(0,0,0,.75);
+}
+.title-sub { font-size: 18.5px; line-height: 1.5; color: #d9edf2; }
+.title-sub b { color: #ffd75e; }
+.difficulty-row { display: flex; justify-content: center; gap: 10px; margin: 16px 0 12px; }
+.difficulty {
+  font-size: 16px; font-weight: bold; letter-spacing: 2px; padding: 9px 26px; border-radius: 999px;
+  background: #0d3d4d; color: #bfe6ef; border: 2px solid rgba(201,162,39,.65);
+}
+.difficulty.selected { background: #c9a227; color: #2c1e04; border-color: #ffe9a8; }
+.title-buttons { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+#play-button, #rematch-button {
+  font-size: 24px; font-weight: bold; letter-spacing: 1.5px; padding: 14px 38px; border-radius: 14px;
+  background: linear-gradient(180deg, #e8c84a, #b98f1c); color: #2c1e04; border: 2.5px solid #ffe9a8;
+  box-shadow: 0 8px 22px rgba(0,0,0,.55);
+}
+#play-button:hover, #rematch-button:hover { filter: brightness(1.13); transform: translateY(-1px); }
+#how-button, #title-button, #how-close-button {
+  font-size: 19px; font-weight: bold; letter-spacing: 1.5px; padding: 14px 30px; border-radius: 14px;
+  background: #0d3d4d; color: #f7ecd2; border: 2.5px solid #c9a227;
+}
+#how-button:hover, #title-button:hover, #how-close-button:hover { background: #155a70; }
+.title-foot { margin-top: 14px; font-size: 15px; color: #9fd3de; letter-spacing: 1px; }
+
+#end-screen.defeat { background: radial-gradient(760px 430px at 50% 46%, rgba(20, 8, 18, .45), rgba(10, 4, 14, .85) 80%); }
+#end-screen.defeat .end-panel {
+  background: linear-gradient(175deg, rgba(44, 24, 60, .95), rgba(18, 10, 30, .97));
+  border-color: #9b6dd6; filter: saturate(.85);
+}
+#end-subtitle { font-size: 27px; letter-spacing: 5px; font-weight: bold; color: #ffd75e; }
+#end-screen.defeat #end-subtitle { color: #cdb2ea; }
+#end-fan { display: flex; justify-content: center; margin: 16px 0 4px; min-height: 118px; }
+#end-fan .card { width: 92px; height: 126px; margin: 0 -7px; }
+#end-fan .card .card-name { font-size: 12px; min-height: 27px; padding: 0 8px; }
+#end-fan .card .card-art { height: 32px; }
+#end-fan .card .power-number, #end-fan .card .spell-amount { font-size: 27px; }
+#end-fan .card .card-text, #end-fan .card .card-suit-line { display: none; }
+#end-fan .card:nth-child(1) { transform: rotate(-13deg) translateY(10px); }
+#end-fan .card:nth-child(2) { transform: rotate(-6deg) translateY(2px); }
+#end-fan .card:nth-child(4) { transform: rotate(6deg) translateY(2px); }
+#end-fan .card:nth-child(5) { transform: rotate(13deg) translateY(10px); }
+#end-stats { font-size: 19px; line-height: 1.65; color: #d9edf2; margin: 10px 0 14px; }
+#end-stats b { color: #fff; font-size: 23px; }
+
+.how-panel { text-align: left; max-width: 820px; padding: 28px 42px; }
+.how-panel h2 { font-size: 34px; letter-spacing: 4px; text-align: center; color: #fdf6df; margin-bottom: 14px; }
+.how-panel ul { font-size: 17px; line-height: 1.55; color: #d9edf2; padding-left: 22px; }
+.how-panel li { margin-bottom: 9px; }
+.how-panel b { color: #ffd75e; }
+#how-close-button { display: block; margin: 16px auto 0; }
+
+.title-panel .difficulty { font-size: 14px; padding: 6px 20px; }
+.title-panel #play-button, .title-panel #how-button { font-size: 20px; padding: 11px 30px; }
+.title-panel .title-foot { margin-top: 9px; font-size: 13.5px; }

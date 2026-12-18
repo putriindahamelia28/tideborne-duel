@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideborne Duel — Cards of the Drowned Court</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%2312a5c4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/table.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bubbles" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="duelist queen-side">
+      <div class="portrait queen-portrait" aria-hidden="true">♛</div>
+      <div>
+        <div class="duelist-name">THE DROWNED QUEEN</div>
+        <div class="hp-row"><span class="hp-label">QUEEN</span><span id="queen-hp" class="hp-number">22</span>
+          <span class="hp-bar"><span id="queen-hp-fill"></span></span>
+          <span id="queen-deck" class="deck-count"></span></div>
+      </div>
+    </div>
+    <div id="intent-banner" role="status">QUEEN WILL FLOOD THE CHANNEL +1</div>
+    <div class="top-right">
+      <div id="round-label">ROUND 1</div>
+      <button id="help-button" class="icon-button" title="How to play (?)">?</button>
+      <button id="mute-button" class="icon-button" title="Sound on/off (M)">♪</button>
+    </div>
+  </header>
+
+  <section id="queen-hand" aria-label="The Queen's open hand"></section>
+
+  <main id="table">
+    <aside id="log-panel">
+      <div class="panel-title">COURT LOG</div>
+      <div id="log-lines"></div>
+      <div class="combo-legend">
+        <div><b class="resonance-word">RESONANCE</b> 2nd card, same suit: +2 power, draw.</div>
+        <div><b class="crosscurrent-word">CROSSCURRENT</b> 2nd card, new suit: bank +1 energy.</div>
+        <div>Tide favours one suit per lane, rotating each round: <b>+1 / −1</b>.</div>
+      </div>
+    </aside>
+
+    <section id="lanes" aria-label="Three tide lanes"></section>
+
+    <aside id="command-panel">
+      <div class="duelist player-side">
+        <div class="portrait player-portrait" aria-hidden="true">⚓</div>
+        <div>
+          <div class="duelist-name">YOU · TIDE DUELIST</div>
+          <div class="hp-row"><span class="hp-label">YOU</span><span id="player-hp" class="hp-number">22</span>
+            <span class="hp-bar"><span id="player-hp-fill"></span></span></div>
+          <div id="player-deck" class="deck-count"></div>
+        </div>
+      </div>
+      <div id="energy-row"><span class="energy-label">ENERGY</span><span id="energy-pips"></span><span id="banked-label"></span></div>
+      <div id="turn-label">Your turn</div>
+      <button id="end-turn-button">END TURN ⏎</button>
+      <div class="small-buttons">
+        <button id="undo-button">↩ Undo (U)</button>
+        <button id="concede-button">Concede</button>
+      </div>
+      <div id="hint-line">Click a card, then a lane. Keys 1–6 + Q/W/E.</div>
+    </aside>
+  </main>
+
+  <section id="player-hand" aria-label="Your open hand"></section>
+
+  <div id="popup-layer" aria-hidden="true"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-panel">
+      <div class="title-kicker">CARDS OF THE DROWNED COURT</div>
+      <h1>TIDEBORNE DUEL</h1>
+      <p class="title-sub">An <b>open-hand</b> duel in three tide lanes — both hands face-up, her intent telegraphed.</p>
+      <div class="difficulty-row" role="group" aria-label="Difficulty">
+        <button data-difficulty="calm" class="difficulty selected">CALM</button>
+        <button data-difficulty="storm" class="difficulty">STORM</button>
+        <button data-difficulty="tempest" class="difficulty">TEMPEST</button>
+      </div>
+      <div class="title-buttons">
+        <button id="play-button">▶ PLAY THE DUEL</button>
+        <button id="how-button">HOW TO PLAY</button>
+      </div>
+      <div class="title-foot">Ember ▲ + Tide ● &nbsp;vs&nbsp; Gale ◆ + Stone ■ · mouse + keyboard · sound on ♪</div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-panel">
+      <div id="end-kicker">THE DUEL IS DECIDED</div>
+      <h1 id="end-title">VICTORY</h1>
+      <div id="end-subtitle">THE COURT IS YOURS</div>
+      <div id="end-fan" aria-hidden="true"></div>
+      <div id="end-stats"></div>
+      <div class="title-buttons">
+        <button id="rematch-button">↻ REMATCH</button>
+        <button id="title-button">TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-screen" class="overlay hidden">
+    <div class="how-panel">
+      <h2>HOW TO PLAY</h2>
+      <ul>
+        <li><b>Open hands.</b> You and the Queen both play face-up. Her banner telegraphs her next intent — it always happens exactly as written.</li>
+        <li><b>Three lanes</b> — Shallows, Channel, Deep. Play creatures to your side of a lane (click card, then lane; or keys 1–6 then Q/W/E). At end of turn each ready creature strikes across its lane; an open lane means damage to the hero.</li>
+        <li><b>Tide.</b> Each lane favours one suit (+1 power) and drowns the opposite (−1). Homes rotate every round, so placement is a decision every hand.</li>
+        <li><b>Combos.</b> Second card same suit = <b>RESONANCE</b> (+2 power, draw). Second card new suit = <b>CROSSCURRENT</b> (bank +1 energy).</li>
+        <li><b>Keywords.</b> GUARD takes face damage first · SWIFT strikes at once · SURGE triggers when played · ANCHOR ignores tide penalty.</li>
+        <li><b>Energy</b> 3 per turn, +1 every two rounds (cap 5). Draw 1 each turn. Empty deck = fatigue. First hero to 0 loses.</li>
+        <li>Undo (U) rewinds this turn's plays. Space ends turn. Esc closes this. M mutes.</li>
+      </ul>
+      <button id="how-close-button">CLOSE</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/tideborne-main.js"></script>
+</body>
+</html>
