@@ -12,7 +12,7 @@ export const SUITS = {
 export const SUIT_ORDER = ['ember', 'tide', 'gale', 'stone'];
 
 export const KEYWORDS = {
-  guard:  { label: 'GUARD',  text: 'Face damage hits this first.' },
+  guard:  { label: 'GUARD',  text: 'Face damage hits it first.' },
   swift:  { label: 'SWIFT',  text: 'Attacks the turn it is played.' },
   anchor: { label: 'ANCHOR', text: 'Ignores the tide penalty.' },
   surge:  { label: 'SURGE',  text: 'Effect when played.' },

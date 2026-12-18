@@ -16,7 +16,9 @@ button { font-family: inherit; cursor: pointer; }
   box-shadow: inset 0 0 140px rgba(0, 0, 0, .75), inset 0 0 0 3px rgba(201, 162, 39, .35);
   overflow: hidden;
 }
-#bubbles { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
+#court-backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+#court-backdrop svg { width: 100%; height: 100%; display: block; }
+#bubbles { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5; }
 .bubble {
   position: absolute; border-radius: 50%;
   border: 1px solid rgba(160, 225, 240, .5);
@@ -46,7 +48,7 @@ button { font-family: inherit; cursor: pointer; }
 .hp-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #2ec4a6, #7ee0c3); transition: width .5s; }
 #queen-hp-fill { background: linear-gradient(90deg, #b0526b, #e88aa5); }
 .deck-count { font-size: 14px; color: #9fd3de; }
-#intent-banner {
+#intent-banner { box-shadow: 0 4px 18px rgba(0,0,0,.5), 0 0 22px rgba(155,109,214,.45);
   font-size: 21px; font-weight: bold; letter-spacing: 1.5px; text-align: center;
   color: #ffe9a8; background: linear-gradient(180deg, #4a2a7a, #2c1850);
   border: 2px solid #c9a227; border-radius: 10px; padding: 8px 22px;
@@ -68,7 +70,7 @@ button { font-family: inherit; cursor: pointer; }
 
 #table { position: relative; z-index: 3; display: flex; gap: 12px; padding: 0 14px; height: 304px; }
 #log-panel, #command-panel {
-  width: 228px; flex: none; border: 2px solid rgba(201,162,39,.5); border-radius: 14px;
+  width: 208px; flex: none; min-width: 0; border: 2px solid rgba(201,162,39,.5); border-radius: 14px;
   background: rgba(4, 26, 34, .72); padding: 12px 14px;
 }
 .panel-title { font-size: 14px; letter-spacing: 3px; color: #c9a227; font-weight: bold; margin-bottom: 8px; }
@@ -79,36 +81,40 @@ button { font-family: inherit; cursor: pointer; }
 .resonance-word { color: #ffd75e; }
 .crosscurrent-word { color: #6fe3ff; }
 
-#lanes { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+#lanes { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .lane {
-  border: 2px solid rgba(140, 210, 230, .35); border-radius: 16px; padding: 8px;
-  background: linear-gradient(180deg, rgba(16, 70, 88, .55), rgba(6, 38, 50, .75));
+  border: 2px solid rgba(140, 210, 230, .35); border-radius: 16px; padding: 7px 8px;
+  background: linear-gradient(180deg, rgba(16, 70, 88, .55), rgba(6, 38, 50, .78));
   display: flex; flex-direction: column; gap: 6px; position: relative;
   transition: border-color .15s, box-shadow .15s;
 }
 .lane.targetable { border-color: #ffd75e; box-shadow: 0 0 0 2px rgba(255,215,94,.5), 0 0 22px rgba(255,215,94,.35); cursor: pointer; }
 .lane.flooded { border-color: #9b6dd6; box-shadow: inset 0 0 34px rgba(155,109,214,.55); }
 .lane-header { text-align: center; }
-.lane-name { font-size: 19px; font-weight: bold; letter-spacing: 2.5px; color: #f7ecd2; }
-.lane-tide { font-size: 15px; font-weight: bold; margin-top: 1px; }
+.lane-name { font-size: 17px; line-height: 1.15; font-weight: bold; letter-spacing: 2.5px; color: #f7ecd2; }
+.lane-tide { font-size: 14px; font-weight: bold; line-height: 1.2; }
+.lane-next-tide { font-size: 12px; font-weight: bold; color: #9fd3de; line-height: 1.2; letter-spacing: .3px; }
+.lane-next-tide b { color: #ffe9a8; }
 .lane-slot { flex: 1; display: grid; place-items: center; min-height: 92px; }
 .empty-slot {
-  width: 92%; height: 86px; border: 2px dashed rgba(160, 225, 240, .35); border-radius: 12px;
-  display: grid; place-items: center; color: rgba(191, 230, 239, .55);
-  font-size: 15px; letter-spacing: 2px; text-align: center;
+  width: 94%; height: 82px; border: 2px dashed rgba(160, 225, 240, .35); border-radius: 12px;
+  display: grid; place-items: center; color: rgba(191, 230, 239, .6);
+  font-size: 14.5px; letter-spacing: 2px; text-align: center;
+  background: radial-gradient(180px 60px at 50% 60%, rgba(23,120,140,.28), transparent 70%);
 }
+.empty-slot .empty-glyph { display: block; font-size: 26px; letter-spacing: 0; opacity: .75; margin-bottom: 2px; }
 .lane-vs { text-align: center; font-size: 14px; letter-spacing: 3px; color: #c9a227; font-weight: bold; }
 .lane-key { position: absolute; top: 6px; right: 10px; font-size: 13px; color: #9fd3de; border: 1px solid rgba(159,211,222,.5); border-radius: 4px; padding: 0 5px; }
 
-#command-panel { display: flex; flex-direction: column; gap: 9px; }
+#command-panel { display: flex; flex-direction: column; gap: 6px; }
 #energy-row { display: flex; align-items: center; gap: 7px; font-size: 15px; }
 .energy-label { letter-spacing: 2px; font-weight: bold; color: #bfe6ef; }
 #energy-pips { font-size: 24px; letter-spacing: 3px; color: #ffd75e; text-shadow: 0 0 8px rgba(255,215,94,.7); }
 #energy-pips .spent { color: #33565f; text-shadow: none; }
 #banked-label { color: #6fe3ff; font-weight: bold; font-size: 14px; }
-#turn-label { font-size: 18px; font-weight: bold; color: #fff; }
+#turn-label { font-size: 16.5px; line-height: 1.25; font-weight: bold; color: #fff; }
 #end-turn-button {
-  font-size: 21px; font-weight: bold; letter-spacing: 1.5px; padding: 13px 0; border-radius: 12px;
+  font-size: 21px; font-weight: bold; letter-spacing: 1.5px; padding: 9px 0; border-radius: 12px;
   background: linear-gradient(180deg, #e8c84a, #b98f1c); color: #2c1e04; border: 2px solid #ffe9a8;
   box-shadow: 0 5px 16px rgba(0,0,0,.5);
 }
@@ -116,13 +122,20 @@ button { font-family: inherit; cursor: pointer; }
 #end-turn-button:disabled { opacity: .45; cursor: default; }
 .small-buttons { display: flex; gap: 8px; }
 .small-buttons button {
-  flex: 1; font-size: 15px; padding: 8px 0; border-radius: 9px;
+  flex: 1; font-size: 15px; padding: 6px 0; border-radius: 9px;
   background: #0d3d4d; color: #f7ecd2; border: 1.5px solid rgba(201,162,39,.7);
 }
 .small-buttons button:hover:not(:disabled) { background: #155a70; }
 .small-buttons button:disabled { opacity: .4; cursor: default; }
 #concede-button.armed { background: #7a2410; border-color: #ff9d7a; }
-#hint-line { font-size: 14px; line-height: 1.45; color: #9fd3de; }
+#hint-line { font-size: 12.5px; line-height: 1.3; color: #9fd3de; }
+#combo-tracker {
+  font-size: 12.5px; font-weight: bold; line-height: 1.3; color: #d9edf2;
+  border: 1.5px solid rgba(201,162,39,.55); border-radius: 9px; padding: 4px 8px;
+  background: rgba(10, 53, 66, .65); min-height: 32px;
+}
+#combo-tracker .armed { color: #ffd75e; }
+#combo-tracker .struck { color: #7ee0c3; }
 
 #popup-layer { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
 .popup {
@@ -143,5 +156,5 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 #command-panel .duelist-name { font-size: 13px; letter-spacing: 1px; }
-#command-panel .hp-bar { width: 84px; }
-#command-panel .portrait { width: 40px; height: 40px; font-size: 22px; }
+#command-panel .hp-bar { width: 58px; }
+#command-panel .portrait { width: 36px; height: 36px; font-size: 20px; }

@@ -1,7 +1,7 @@
 // render-table.js — renders the whole table from state: both open hands,
 // the three tide lanes, HP bars, energy pips, intent banner and court log.
 
-import { CARD_BY_ID, SUITS } from './cards-data.js';
+import { CARD_BY_ID, SUITS, SUIT_ORDER } from './cards-data.js';
 import { LANE_NAMES } from './duel-state.js';
 import { isPlayable, laneHomeSuit, laneOppositeSuit } from './duel-rules.js';
 import { renderCreatureTile, renderHandCard } from './render-cards.js';
@@ -43,16 +43,19 @@ export function renderLanes(state, ui) {
       (ui.targetableLanes.includes(lane) ? ' targetable' : '') +
       (state.floodLane === lane ? ' flooded' : '');
     el.dataset.lane = lane;
+    el.style.boxShadow = `inset 0 0 44px ${home.color}33`;
+    const nextHome = SUITS[SUIT_ORDER[(state.round + lane) % 4]];
     el.innerHTML =
       `<span class="lane-key">${'QWE'[lane]}</span>` +
-      `<div class="lane-header"><div class="lane-name">${LANE_NAMES[lane].toUpperCase()}</div>` +
+      `<div class="lane-header"><div class="lane-name">${home.shape} ${LANE_NAMES[lane].toUpperCase()} ${home.shape}</div>` +
       `<div class="lane-tide"><span style="color:${home.color}">${home.shape} ${home.name} +1</span>` +
-      ` · <span style="color:${opposite.color}">${opposite.shape} ${opposite.name} −1</span></div></div>`;
+      ` · <span style="color:${opposite.color}">${opposite.shape} ${opposite.name} −1</span></div>` +
+      `<div class="lane-next-tide">next tide → <b style="color:${nextHome.color}">${nextHome.shape} ${nextHome.name} +1</b></div></div>`;
     const queenSlot = document.createElement('div');
     queenSlot.className = 'lane-slot';
     queenSlot.appendChild(state.board.queen[lane]
       ? renderCreatureTile(state, 'queen', lane)
-      : emptySlot('QUEEN LANE OPEN'));
+      : emptySlot('QUEEN LANE OPEN', home.shape));
     const vs = document.createElement('div');
     vs.className = 'lane-vs';
     vs.textContent = '⚔ VS ⚔';
@@ -60,18 +63,39 @@ export function renderLanes(state, ui) {
     playerSlot.className = 'lane-slot';
     playerSlot.appendChild(state.board.player[lane]
       ? renderCreatureTile(state, 'player', lane)
-      : emptySlot('YOUR LANE — PLAY HERE'));
+      : emptySlot('YOUR LANE — PLAY HERE', home.shape));
     el.append(queenSlot, vs, playerSlot);
     el.addEventListener('click', () => ui.onLaneClick(lane));
     wrap.appendChild(el);
   }
 }
 
-function emptySlot(text) {
+function emptySlot(text, glyph) {
   const el = document.createElement('div');
   el.className = 'empty-slot';
-  el.textContent = text;
+  el.innerHTML = `<span><span class="empty-glyph">≈ ${glyph} ≈</span>${text}</span>`;
   return el;
+}
+
+/** Visible combo state: what the second card this turn will trigger.
+ *  Display only — reads the same playedThisTurn the rules use. */
+export function renderComboTracker(state, ui) {
+  const el = $('combo-tracker');
+  if (!el) return;
+  const played = state.playedThisTurn.map((id) => CARD_BY_ID[id]);
+  const icons = played.map((c) => `<span style="color:${SUITS[c.suit].color}">${SUITS[c.suit].shape}</span>`).join(' ');
+  if (state.winner) { el.innerHTML = '♛ The duel is decided.'; return; }
+  if (ui.phase === 'title') {
+    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span>, new = CROSSCURRENT';
+  } else if (state.comboUsed && played.length >= 2) {
+    const kind = played[0].suit === played[1].suit ? 'RESONANCE ✓ +2 & draw' : 'CROSSCURRENT ✓ +1 banked';
+    el.innerHTML = `${icons} <span class="struck">${kind}</span>`;
+  } else if (played.length === 1) {
+    const suit = SUITS[played[0].suit];
+    el.innerHTML = `${icons} <span class="armed">RESONANCE armed:</span> another ${suit.shape} ${suit.name} = +2 &amp; draw; new suit banks +1.`;
+  } else {
+    el.innerHTML = 'Combo: <span class="armed">same suit = RESONANCE</span>, new = CROSSCURRENT';
+  }
 }
 
 export function renderHud(state, ui) {
@@ -95,6 +119,7 @@ export function renderHud(state, ui) {
     : state.turn === 'player' ? 'Your turn — play, then END TURN' : 'The Queen is playing…';
   $('end-turn-button').disabled = !(ui.phase === 'duel' && state.turn === 'player' && !state.winner && !ui.busy);
   $('undo-button').disabled = !(ui.phase === 'duel' && state.turn === 'player' && ui.undoStack.length > 0 && !ui.busy);
+  renderComboTracker(state, ui);
   const log = $('log-lines');
   log.innerHTML = state.log.slice(-3).map((line) => `<div>${line}</div>`).join('');
 }

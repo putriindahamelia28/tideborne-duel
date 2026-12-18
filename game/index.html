@@ -11,6 +11,30 @@
 </head>
 <body>
 <div id="stage">
+  <div id="court-backdrop" aria-hidden="true"><svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bff0ff" stop-opacity=".20"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/>
+    </linearGradient></defs>
+    <polygon points="430,0 560,0 700,720 380,720" fill="url(#ray)"/>
+    <polygon points="760,0 850,0 1040,720 820,720" fill="url(#ray)" opacity=".7"/>
+    <g fill="#03141b" opacity=".55">
+      <path d="M40 720 L40 240 Q110 150 180 240 L180 720 L140 720 L140 268 Q110 224 80 268 L80 720Z"/>
+      <path d="M1100 720 L1100 240 Q1170 150 1240 240 L1240 720 L1200 720 L1200 268 Q1170 224 1140 268 L1140 720Z"/>
+      <path d="M250 720 L250 300 Q300 238 350 300 L350 720 L322 720 L322 322 Q300 292 278 322 L278 720Z" opacity=".7"/>
+      <path d="M930 720 L930 300 Q980 238 1030 300 L1030 720 L1002 720 L1002 322 Q980 292 958 322 L958 720Z" opacity=".7"/>
+    </g>
+    <g stroke="#c9a227" stroke-width="2" opacity=".5" fill="none">
+      <path d="M40 240 Q110 150 180 240"/><path d="M1100 240 Q1170 150 1240 240"/>
+    </g>
+    <g>
+      <line x1="110" y1="0" x2="110" y2="86" stroke="#c9a227" stroke-width="2" opacity=".6"/>
+      <circle cx="110" cy="104" r="17" fill="#ffd75e" opacity=".28"/><circle cx="110" cy="104" r="8" fill="#ffe9a8"/>
+      <line x1="1170" y1="0" x2="1170" y2="86" stroke="#c9a227" stroke-width="2" opacity=".6"/>
+      <circle cx="1170" cy="104" r="17" fill="#ffd75e" opacity=".28"/><circle cx="1170" cy="104" r="8" fill="#ffe9a8"/>
+    </g>
+    <path d="M0 720 L0 692 Q160 668 320 692 T640 692 T960 692 T1280 692 L1280 720Z" fill="#0b5d78" opacity=".35"/>
+    <path d="M0 706 Q160 686 320 706 T640 706 T960 706 T1280 706" stroke="#6fe3ff" stroke-width="2" fill="none" opacity=".35"/>
+  </svg></div>
   <div id="bubbles" aria-hidden="true"></div>
 
   <header id="topbar">
@@ -63,7 +87,8 @@
         <button id="undo-button">↩ Undo (U)</button>
         <button id="concede-button">Concede</button>
       </div>
-      <div id="hint-line">Click a card, then a lane. Keys 1–6 + Q/W/E.</div>
+      <div id="combo-tracker" role="status"></div>
+      <div id="hint-line">Click card → lane · keys 1–6, Q/W/E</div>
     </aside>
   </main>
 
@@ -73,7 +98,7 @@
 
   <section id="title-screen" class="overlay">
     <div class="title-panel">
-      <div class="title-kicker">CARDS OF THE DROWNED COURT</div>
+      <div class="title-kicker">♛ &nbsp;CARDS OF THE DROWNED COURT&nbsp; ♛</div>
       <h1>TIDEBORNE DUEL</h1>
       <p class="title-sub">An <b>open-hand</b> duel in three tide lanes — both hands face-up, her intent telegraphed.</p>
       <div class="difficulty-row" role="group" aria-label="Difficulty">
